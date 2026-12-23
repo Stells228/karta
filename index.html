@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Карта CryptoHabitRPG</title>
+<meta name="claude:search" content="Интерактивная карта проекта CryptoHabitRPG на бесконечном холсте в духе Freeform. Блоки кода соединены стрелками, вид переключается по участникам команды, есть пути по шагам и поиск. В режиме правки можно добавлять блоки, картинки, заметки и связи. Тёмная и светлая тема, схема архитектуры, mind map, whiteboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' data:;font-src 'self';connect-src https://api.github.com https://raw.githubusercontent.com;base-uri 'none';form-action 'none'">
+<link rel="icon" href="assets/icons/coin-gold.svg">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
+<script src="theme.js"></script></head><body>
+<header><h1>Карта CryptoHabitRPG</h1>
+<div id="roles" role="group" aria-label="Чья часть подсвечена"></div>
+<select id="scen" aria-label="Пройти путь по шагам"></select>
+<input id="q" type="search" placeholder="Найти блок" aria-label="Найти блок">
+<div id="right"><span id="status" role="status"></span><button id="theme"></button><button id="edit"></button></div></header>
+<div id="board"><div id="world"><div id="zones"></div><svg id="edges" width="10" height="10"></svg><div id="cards"></div><svg id="labels" width="10" height="10"></svg></div>
+<div id="pal" hidden></div>
+<p id="hint" hidden></p>
+<div id="zoom"><button id="zo" aria-label="Отдалить">−</button><button id="zi" aria-label="Приблизить">+</button><button id="fit">Показать целиком</button></div></div>
+<aside id="side"></aside>
+<dialog id="login"><form method="dialog"><h2>Войти для правки</h2><p>Смотреть карту можно без входа. Чтобы менять её, нужен личный ключ. Его выдаёт владелец карты.</p>
+<label for="lname">Как тебя подписывать в истории правок</label><input id="lname" list="people" maxlength="30" autocomplete="off"><datalist id="people"><option>Стефа<option>Лапа<option>Шоко<option>Жежа</datalist>
+<label for="lkey">Ключ</label><input id="lkey" type="password" autocomplete="off" placeholder="github_pat_…">
+<label class="ck"><input id="lrem" type="checkbox"> Запомнить на этом компьютере</label>
+<p id="lerr" class="bad" role="alert"></p><div class="nav"><button type="button" id="lgo" class="pri">Войти</button><button type="button" data-close>Отмена</button></div></form>
+<details><summary>Я владелец карты, где взять ключ?</summary><div class="howkey"></div></details></dialog>
+<dialog id="rights"><h2>Права на правку</h2><div class="howkey"></div><div class="nav"><button type="button" data-close>Закрыть</button></div></dialog>
+<script src="config.js"></script><script src="data.js"></script><script src="assets.js"></script><script src="store.js"></script><script src="map.js"></script><script src="edit.js"></script>
+</body></html>
